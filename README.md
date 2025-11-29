@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# Spixworth Dental Clinic Website
 
-First, run the development server:
+This is a full-featured dental clinic website built with Next.js, React, and TypeScript. It provides information about the clinic, services, team, and contact details, with a modern UI powered by Tailwind CSS.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+- Home, About, Contact, and Team pages
+- NHS and Private services with dynamic routing
+- Modern, responsive design
+- Custom components for clinic info, services, team, and contact form
+- Appointment dialog (modal) available on home and contact pages
+- Video background on homepage
+- SEO meta tags and robots.txt for search engine optimization
+- Asset management for images and icons
+
+## Project Structure
+```
+public/assets/         # Images and static assets
+public/robots.txt      # SEO robots.txt
+src/app/              # Main app pages and routing
+  globals.css         # Global styles
+  layout.tsx          # Main layout (with SEO meta tags)
+  page.tsx            # Home page (with video background)
+  about/              # About page
+  contact/            # Contact page (with appointment dialog)
+  services/           # Services (NHS & Private)
+    nhs/[slug]/       # Dynamic NHS service pages (rich rendering)
+    private/[...slug]/# Dynamic Private service pages (rich rendering)
+  team/               # Team page
+src/components/       # Reusable React components (including AppointmentDialog, FullBackground)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Build & Run Scripts
+- **Development:**
+  ```powershell
+  npm run dev
+  ```
+- **Production Build:**
+  ```powershell
+  npm run build
+  npm start
+  ```
+- **Lint:**
+  ```powershell
+  npm run lint
+  ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Sitemap
+- `/` — Home (video background, appointment dialog)
+- `/about` — About the clinic
+- `/contact` — Contact form and appointment dialog
+- `/services/nhs/[slug]` — NHS services (dynamic, rich rendering)
+- `/services/private/[...slug]` — Private services (dynamic, rich rendering)
+- `/team` — Meet the team
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech Stack
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS
+- ESLint
 
-## Learn More
+## SEO & Accessibility
+- SEO meta tags in layout
+- `robots.txt` in public folder
+- Appointment dialog uses React portal for accessibility and visibility
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+For more details, see the source code in the `src/` and `components/` folders.
