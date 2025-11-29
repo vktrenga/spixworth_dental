@@ -67,3 +67,6 @@ src/components/       # Reusable React components (including AppointmentDialog, 
 
 ---
 For more details, see the source code in the `src/` and `components/` folders.
+
+Loom Video Link 
+[text](https://www.loom.com/share/04116be211c44741a8eedf86b677ae66)
